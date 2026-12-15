@@ -38,6 +38,20 @@ def чистый_текст(текст: str) -> str:
     return re.sub(r"<[^>]+>", "", текст or "").replace("\u200b", "").strip()
 
 
+def _свободно() -> int:
+    """Свободные места = факт из бота (оплаченные заявки), не выдумка.
+
+    Источник — facts.seats_left() (storage.seats_left), тот же счётчик,
+    что бот показывает в своих экранах. Если база недоступна — 0, а не
+    «undefined» на странице.
+    """
+    try:
+        import facts
+        return int(facts.seats_left())
+    except Exception:
+        return 0
+
+
 def main() -> int:
     курсы = []
     for п in sorted(К.ПРОДУКТЫ, key=lambda x: К.номер(x["id"])):
@@ -64,7 +78,8 @@ def main() -> int:
                  "Цены и названия не правятся руками — только через каталог.",
         "bot": {"username": "DEXI_agents_bot",
                 "url": "https://t.me/DEXI_agents_bot"},
-        "seats": {"total": config.SEATS_TOTAL, "note": "по оплаченным заявкам"},
+        "seats": {"total": config.SEATS_TOTAL, "free": _свободно(),
+                  "note": "по оплаченным заявкам"},
         "legal": {"line": ""},
         "categories": КАТЕГОРИИ,
         "cats_confirmed": True,
