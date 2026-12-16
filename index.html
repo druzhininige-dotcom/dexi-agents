@@ -213,9 +213,11 @@ select option{background:#171818}
 
 /* footer */
 footer{margin-top:90px;border-top:1px solid var(--line);padding:34px 0 40px;color:var(--muted);font-size:14px}
-.foot{display:flex;flex-wrap:wrap;gap:16px 36px;justify-content:space-between}
+.foot{display:flex;flex-wrap:wrap;gap:16px 36px;justify-content:space-between;align-items:center}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 22px}
 .foot a{text-decoration:none}.foot a:hover{color:var(--text)}
+.foot .sign{display:flex;align-items:center;opacity:.55}
+.foot .sign img{width:74px;height:auto;display:block}
 
 /* modal */
 dialog{padding:0;border:1px solid var(--line);border-radius:24px;background:var(--bg-2);color:var(--text);width:min(900px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto}
@@ -283,7 +285,7 @@ dialog::backdrop{background:rgba(18,19,19,.8);backdrop-filter:blur(6px)}
 </header>
 
 <main>
-<div class="hero-media"><img src="img/hero.jpg" width="1600" height="640" alt="Робот-наставник DEXI указывает на светящуюся модель нейросети"></div>
+<div class="hero-media"><img src="img/hero.jpg" width="1600" height="640" alt="DEXI Agents: лаймовая плашка дизайнера на чёрном фоне"></div>
 <div class="wrap hero-copy">
   <span class="eyebrow">AI-Академия</span>
   <h1>DEXI Agents · <em>AI-Академия</em></h1>
@@ -329,7 +331,7 @@ dialog::backdrop{background:rgba(18,19,19,.8);backdrop-filter:blur(6px)}
     </div>
     <div class="catalog">
       <aside class="aside">
-        <img src="img/catalog.jpg" width="900" height="1080" alt="Светящаяся раскрытая книга над нейросетью" loading="lazy">
+        <img src="img/catalog.jpg" width="900" height="1080" alt="Сетка дизайнера на чёрном фоне" loading="lazy">
         <div class="filters" id="filters" role="group" aria-label="Фильтр курсов"></div>
       </aside>
       <div class="grid" id="grid" aria-live="polite"></div>
@@ -432,6 +434,9 @@ dialog::backdrop{background:rgba(18,19,19,.8);backdrop-filter:blur(6px)}
       <a href="privacy.html">Политика конфиденциальности</a>
       <a data-tg="site" href="https://t.me/DEXI_agents_bot?start=site">@DEXI_agents_bot</a>
     </nav>
+    <div class="sign" aria-label="Авторский знак дизайнера">
+      <img src="img/eropok.png" width="534" height="234" alt="EroPOk">
+    </div>
   </div>
 </footer>
 
