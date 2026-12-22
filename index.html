@@ -62,16 +62,19 @@ p{margin:0}
 .top nav a:hover{color:var(--text)}
 .top .btn{margin-left:0}
 
-/* hero */
-.hero-media{position:relative;height:clamp(250px,46vw,620px);overflow:hidden}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
-.hero-media::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to bottom,rgba(18,19,19,0),rgba(18,19,19,.72) 58%,var(--bg) 100%);pointer-events:none}
-.hero-copy{position:relative;margin-top:-64px;padding-bottom:28px}
+/* hero: фото на весь блок, текст ПОВЕРХ фото — как в og.jpg (просьба Матвея 22.12.2026) */
+.hero{position:relative;display:flex;align-items:flex-end;min-height:clamp(560px,54vw,680px);overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(18,19,19,.06) 0%,rgba(18,19,19,.34) 38%,rgba(18,19,19,.82) 70%,rgba(18,19,19,.97) 100%);pointer-events:none}
+.hero-copy{position:relative;z-index:1;width:100%;padding-top:clamp(170px,24vw,280px);padding-bottom:34px}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
 .eyebrow::before{content:"";width:28px;height:2px;background:var(--cyan)}
-.hero-copy h1{font-size:clamp(28px,5vw,58px);line-height:1.08;font-weight:700;margin:14px 0 18px;max-width:17ch}
+.hero-copy h1{font-size:clamp(30px,5.6vw,68px);line-height:1.06;font-weight:700;margin:14px 0 18px;max-width:17ch;text-shadow:0 2px 26px rgba(0,0,0,.55)}
 .hero-copy h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 28px rgba(184,255,15,.45)}
-.hero-copy .lead{max-width:60ch;color:var(--muted);font-size:clamp(16px,1.6vw,19px)}
+.hero-copy .lead{max-width:60ch;color:#e8ebe8;font-size:clamp(16px,1.6vw,19px);text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.hero-copy .eyebrow{text-shadow:0 1px 12px rgba(0,0,0,.55)}
+.hero-copy .chip{background:rgba(18,19,19,.6);backdrop-filter:blur(6px)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(23,24,24,.6);font-size:14px;font-weight:600;color:var(--text)}
@@ -258,7 +261,11 @@ dialog::backdrop{background:rgba(18,19,19,.8);backdrop-filter:blur(6px)}
   section{padding-top:60px}
   .free{grid-template-columns:1fr}.free img{min-height:0;aspect-ratio:16/9;height:auto}
   .dlg{grid-template-columns:1fr}.dlg img{min-height:0;aspect-ratio:4/3;height:auto}
-  .hero-copy{margin-top:-40px}
+  .hero{min-height:clamp(540px,82vh,680px)}
+  .hero-media img{object-position:44% 30%}
+  .hero-copy{padding-top:clamp(150px,22vh,240px);padding-bottom:26px}
+  .top-in{gap:10px}.logo{font-size:15px;gap:8px}.top .btn{white-space:nowrap;padding:0 14px}
+  .hero-copy .chip small{display:none}
   .mcta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(18,19,19,.88);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
   .mcta .btn{width:100%}
   body{padding-bottom:76px}
@@ -290,6 +297,7 @@ dialog::backdrop{background:rgba(18,19,19,.8);backdrop-filter:blur(6px)}
 </header>
 
 <main>
+<div class="hero">
 <div class="hero-media"><img src="img/hero.jpg" width="1920" height="1080" alt="DEXI: герой на 3D-стрелке под водопадом и объёмные буквы DEXI"></div>
 <div class="wrap hero-copy">
   <span class="eyebrow">AI-Академия</span>
@@ -303,6 +311,7 @@ dialog::backdrop{background:rgba(18,19,19,.8);backdrop-filter:blur(6px)}
     <span class="chip"><i></i><span id="seatsChip">Свободно мест: 10 из 10</span><small id="seatsNote">по оплаченным заявкам</small></span>
     <span class="chip" id="fromChip">от 990 ₽</span>
   </div>
+</div>
 </div>
 
 <div class="wrap">
